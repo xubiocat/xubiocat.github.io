@@ -1,27 +1,31 @@
 ---
 title: Research
+description: Explore the lab’s research in enzyme discovery, enzyme redesign and engineering, and (chemo)enzymatic cascade synthesis.
+redirect_from: /projects/
 nav:
   order: 1
-  tooltip: Published works
+  tooltip: Our research themes
 ---
 
-# {% include icon.html icon="fa-solid fa-microscope" %}Research
+# Research
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+**Discover. Redesign. Synthesise.**
+{: .center }
 
-{% include section.html %}
+Our research focuses on three interconnected areas, ranging from the discovery of novel enzymes to their engineering and application in chemical synthesis.
+{: .left }
 
-## Highlighted
+## 1. Enzyme Discovery
 
-{% include citation.html lookup="Open collaborative writing with Manubot" style="rich" %}
+Nature has evolved a remarkable diversity of enzymes capable of catalysing complex chemical transformations. By exploring natural product biosynthetic pathways and combining genome mining with biochemical characterisation, we aim to discover enzymes with unprecedented catalytic activities, elucidate their mechanisms and expand the biocatalytic toolbox for chemical synthesis.
+{: .left }
 
-{% include section.html %}
+## 2. Enzyme Redesign and Engineering
 
-## All
+Natural enzymes often possess limited substrate scope and catalytic properties for applications beyond their biological functions. We integrate structural biology, computational protein design, rational engineering and directed evolution to redesign enzymes with enhanced activity, selectivity and substrate promiscuity. We are particularly interested in developing biocatalysts for challenging bond-forming reactions.
+{: .left }
 
-{% include search-box.html %}
+## 3. (Chemo)enzymatic Cascade Synthesis
 
-{% include search-info.html %}
-
-{% include list.html data="citations" component="citation" style="rich" %}
+Inspired by nature's ability to assemble complex molecules through sequential enzymatic transformations, we aim to develop efficient synthetic pathways by integrating multiple enzymes and chemical reactions. Our goal is to establish sustainable and versatile (chemo)enzymatic platforms for the synthesis and functionalisation of structurally diverse and biologically important molecules.
+{: .left }

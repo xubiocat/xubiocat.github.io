@@ -5,7 +5,7 @@
 */
 {
   // elements to filter
-  const elementSelector = ".card, .citation, .post-excerpt";
+  const elementSelector = ".card, .citation, .post-excerpt, .publication-reference";
   // search box element
   const searchBoxSelector = ".search-box";
   // results info box element
@@ -87,6 +87,11 @@
         element.style.display = "";
         x++;
       } else element.style.display = "none";
+    }
+
+    for (const year of document.querySelectorAll(".publication-year")) {
+      const references = [...year.querySelectorAll(".publication-reference")];
+      year.hidden = !references.some((reference) => reference.style.display !== "none");
     }
 
     return [x, n, tags];

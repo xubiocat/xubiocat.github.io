@@ -13,9 +13,8 @@ from util import *
 load_dotenv()
 
 
-# save errors/warnings for reporting at end
+# Report failures before replacing the verified bibliography.
 errors = []
-warnings = []
 
 # output citations file
 output_file = "_data/citations.yaml"
@@ -143,22 +142,13 @@ for index, source in enumerate(sources):
             # run manubot and set citation
             citation = cite_with_manubot(_id)
 
-        # if manubot cannot cite source
         except Exception as e:
-            plugin = get_safe(source, "plugin", "")
             file = get_safe(source, "file", "")
-            # if regular source (id entered by user), throw error
-            if plugin == "sources.py":
-                log(e, indent=3, level="ERROR")
-                errors.append(f"Manubot could not generate citation for source {_id}")
-            # otherwise, if from metasource (id retrieved from some third-party api), just warn
-            else:
-                log(e, indent=3, level="WARNING")
-                warnings.append(
-                    f"Manubot could not generate citation for source {_id} (from {file} with {plugin})"
-                )
-                # discard source from citations
-                continue
+            log(e, indent=3, level="ERROR")
+            errors.append(
+                f"Manubot could not generate citation for source {_id} (from {file})"
+            )
+            continue
 
     # preserve fields from input source, overriding existing fields
     citation.update(source)
@@ -173,34 +163,22 @@ for index, source in enumerate(sources):
 
 log()
 
-log("Saving updated citations")
-
-
-# save new citations
-try:
-    save_data(output_file, citations)
-except Exception as e:
-    log(e, level="ERROR")
-    errors.append(e)
-
-
-log()
-
-
-# exit at end, so user can see all errors/warnings in one run
-if len(warnings):
-    log(f"{len(warnings)} warning(s) occurred above", level="WARNING")
-    for warning in warnings:
-        log(warning, indent=1, level="WARNING")
-
-if len(errors):
-    log(f"{len(errors)} error(s) occurred above", level="ERROR")
+if errors:
+    log(
+        f"{len(errors)} error(s) occurred. Keeping the last verified citations.",
+        level="ERROR",
+    )
     for error in errors:
         log(error, indent=1, level="ERROR")
     log()
     exit(1)
 
-else:
-    log("All done!", level="SUCCESS")
+log("Saving updated citations")
+try:
+    save_data(output_file, citations)
+except Exception as e:
+    log(e, level="ERROR")
+    exit(1)
 
+log("All done!", level="SUCCESS")
 log()

@@ -2,24 +2,96 @@
 ---
 
 footer {
+  background: var(--background);
+  color: #dce3e8;
+  padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 1rem;
+  line-height: var(--compact);
+}
+
+.footer-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 2rem;
+  text-align: left;
+}
+
+.footer-columns h2 {
+  margin: 0 0 0.4rem;
+  padding: 0;
+  border: 0;
+  color: var(--text);
+  font-size: var(--large);
+  font-weight: var(--bold);
+  letter-spacing: normal;
+}
+
+.footer-columns address {
+  font-style: normal;
+}
+
+.footer-profiles {
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-profiles li {
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  line-height: inherit;
+}
+
+.footer-theme {
+  width: fit-content;
+  margin: 0.65rem auto 0;
+  font-size: 0.875rem;
+  display: flex;
   align-items: center;
-  flex-direction: column;
-  gap: 20px;
-  padding: 40px;
-  line-height: var(--spacing);
-  box-shadow: var(--shadow);
+  gap: 0.5rem;
 }
 
 footer a {
-  color: var(--text) !important;
+  color: var(--text);
 }
 
-footer a:hover {
-  color: var(--primary) !important;
+.footer-profiles a {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  font-size: var(--large);
+  text-decoration: none;
 }
 
-footer .icon {
-  font-size: var(--xl);
+footer a:hover,
+footer a:focus-visible {
+  color: var(--primary);
+}
+
+footer :focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.footer-copyright {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .footer-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

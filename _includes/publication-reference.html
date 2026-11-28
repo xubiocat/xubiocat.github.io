@@ -1,0 +1,24 @@
+{% assign reference = include.record %}
+{% assign doi = reference.id | remove_first: "doi:" %}
+<li class="publication-reference"{% if include.number %} value="{{ include.number }}"{% endif %} data-search="Guangcai Xu">
+  {% for author in reference.authors -%}
+    {%- unless forloop.first -%}
+      {%- if forloop.last %} &amp; {% else %}, {% endif -%}
+    {%- endunless -%}
+    {%- if author == "Xu, G." -%}
+      <strong>{{ author | escape }}</strong>
+    {%- else -%}
+      {{ author | escape }}
+    {%- endif -%}
+    {%- if reference.equal_contribution contains forloop.index -%}<sup>†</sup>{%- endif -%}
+    {%- if reference.corresponding contains forloop.index -%}<sup>*</sup>{%- endif -%}
+  {%- endfor %}
+  {{ reference.title | escape }}.
+  {% if reference.publication_group == "thesis" %}
+    PhD thesis, {{ reference.publisher | escape }}
+  {% else %}
+    <em>{{ reference.journal | escape }}</em> <strong>{{ reference.volume | escape }}</strong>, {{ reference.locator | escape }}
+  {% endif %}
+  ({{ reference.publication_date | slice: 0, 4 }}).
+  <a href="https://doi.org/{{ doi | escape }}">doi:{{ doi | escape }}</a>
+</li>

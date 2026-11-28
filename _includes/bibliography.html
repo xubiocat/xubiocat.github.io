@@ -1,0 +1,20 @@
+<div class="publication-years" markdown="0">
+{% assign year_start = include.total %}
+{% for year in include.years %}
+{% assign group_records = year.items | where: "publication_group", include.group %}
+{% if group_records.size > 0 %}
+<div class="publication-year">
+<h3>{{ year.name }}</h3>
+<ol class="bibliography" reversed>
+{% for record in year.items %}
+{% if record.publication_group == include.group %}
+{% assign number = year_start | minus: forloop.index0 %}
+{% include publication-reference.html record=record number=number %}
+{% endif %}
+{% endfor %}
+</ol>
+</div>
+{% endif %}
+{% assign year_start = year_start | minus: year.size %}
+{% endfor %}
+</div>

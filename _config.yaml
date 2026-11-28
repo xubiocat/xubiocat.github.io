@@ -1,19 +1,12 @@
 # site properties and page defaults
-title: xubiocat
-subtitle: 
-description: An engaging 1-3 sentence description of your lab.
-header: images/background.jpg
-footer: images/background.jpg
+title: Xu Biocatalysis Lab
+subtitle: Harnessing Enzymes to Connect Molecules
+description: Department of Chemistry, City University of Hong Kong
+production_url: https://xubiocat.github.io
+url: https://xubiocat.github.io
+logo: images/lab-logo.png
+share_image: images/lab-share.png
 proofer: false
-
-# site social media and other links
-links:
-  email: contact@xubiocat.com
-  orcid: 0000-0001-8713-9213
-  google-scholar: ETJoidYAAAAJ
-  github: xubiocat
-  twitter: xubiocat
-  youtube: xubiocat
 
 ### jekyll settings
 
@@ -69,8 +62,8 @@ include:
 # force jekyll to exclude certain files/folders
 exclude:
   - README.md
-  - LICENSE.md
-  - CITATION.cff
+  - images/home-banner.png
+  - images/guangcai-xu.JPG
 
 # configure jekyll spaceship
 jekyll-spaceship:

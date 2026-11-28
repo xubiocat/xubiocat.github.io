@@ -1,0 +1,16 @@
+<ul class="people-grid" role="list">
+  {% for member in include.members %}
+    <li>
+      <img class="people-portrait" src="{{ member.image | relative_url | escape }}" alt="" loading="lazy">
+      <strong>{{ member.name | escape }}</strong>
+      <span>{{ member.description | escape }}</span>
+    </li>
+  {% endfor %}
+  {% for position in include.placeholders %}
+    <li>
+      <img class="people-portrait" src="{{ 'images/person-placeholder.svg' | relative_url }}" alt="" loading="lazy">
+      <strong>Full Name</strong>
+      <span>{{ position | escape }}</span>
+    </li>
+  {% endfor %}
+</ul>

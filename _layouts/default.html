@@ -4,6 +4,23 @@
   <body>
     {% include header.html %}
     <main>
+      {% if page.branding_banner %}
+        <div class="branding-banner" data-dark="true">
+          <img src="{{ site.logo | relative_url }}" alt="" width="260" height="260">
+          <div class="branding-banner__text">
+            <p class="branding-banner__name">{{ site.title | escape }}</p>
+            <p class="branding-banner__subtitle">{{ site.subtitle | escape }}</p>
+          </div>
+        </div>
+      {% elsif page.banner %}
+        <div class="page-banner{% if page.banner.heading %} page-banner--captioned{% endif %}{% if page.banner.compact %} page-banner--compact{% endif %}">
+          <img src="{{ page.banner.image | relative_url }}" alt="{{ page.banner.alt | escape }}"
+            width="{{ page.banner.width }}" height="{{ page.banner.height }}">
+          {% if page.banner.heading %}
+            <h1>{{ page.banner.heading | escape }}</h1>
+          {% endif %}
+        </div>
+      {% endif %}
       {% include content.html content=content %}
     </main>
     {% include footer.html %}
