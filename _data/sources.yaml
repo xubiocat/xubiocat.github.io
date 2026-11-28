@@ -1,23 +1,257 @@
-- id: doi:10.1371/journal.pcbi.1007128
-  type: paper
-  description: Lorem ipsum _dolor_ **sit amet**, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-  date: 2020-12-4
-  image: https://journals.plos.org/ploscompbiol/article/figure/image?size=inline&id=info:doi/10.1371/journal.pcbi.1007128.g001&rev=2
-  buttons:
-    - type: manubot
-      link: https://greenelab.github.io/meta-review/
-    - type: source
-      text: Manuscript Source
-      link: https://github.com/greenelab/meta-review
-    - type: website
-      link: http://manubot.org/
-  tags:
-    - open science
-    - collaboration
-  repo: greenelab/meta-review
+# DOI inputs for the Greene Lab citation generator and the curated Publications page.
+# Use publication_group: lab only for independently led lab work; otherwise use previous.
+# Use version-of-record issue dates where available (YYYY-MM-DD or YYYY-MM).
+# Keep authors in published order; symbol lists use one-based author positions.
 
-- id: doi:10.1016/j.csbj.2020.05.017
-  image: https://ars.els-cdn.com/content/image/1-s2.0-S2001037020302804-gr1.jpg
+- id: doi:10.1016/j.cbpa.2026.102737
+  publication_group: previous
+  publication_date: "2026-10"
+  title: "Ligase enzymes for the synthesis of peptide therapeutics"
+  journal: Curr. Opin. Chem. Biol.
+  volume: "94"
+  locator: "102737"
+  authors:
+    - Gajdoš, M.
+    - Xu, G.
+    - Molyneux, S.
+    - Micklefield, J.
+  equal_contribution: [1, 2]
+  corresponding: [4]
 
-- id: doi:10.7554/eLife.32822
-  image: https://iiif.elifesciences.org/lax:32822%2Felife-32822-fig8-v3.tif/full/863,/0/default.webp
+- id: doi:10.1038/s41467-026-72466-w
+  publication_group: previous
+  publication_date: "2026-04-30"
+  title: "Alternative enzymatic pathways to penicillin antibiotics"
+  journal: Nat. Commun.
+  volume: "17"
+  locator: "5891"
+  authors:
+    - Saha, P.
+    - Xu, G.
+    - Panda, D.
+    - Smith, D.
+    - Thong, W. L.
+    - Ward, L.
+    - Bering, L.
+    - Cuesta-Hoyos, S.
+    - Shepherd, S. A.
+    - Micklefield, J.
+  corresponding: [10]
+
+- id: doi:10.1002/anie.202503054
+  publication_group: previous
+  publication_date: "2025-05-12"
+  title: "Engineering 2-deoxy-D-ribose-5-phosphate aldolase for anti- and syn-selective epoxidations of α,β-unsaturated aldehydes"
+  journal: Angew. Chem. Int. Ed.
+  volume: "64"
+  locator: "e202503054"
+  authors:
+    - Zhou, H.
+    - Kunzendorf, A.
+    - Xu, G.
+    - Frietema, H. O. T.
+    - Thunnissen, A.-M. W. H.
+    - Poelarends, G. J.
+  corresponding: [6]
+
+- id: doi:10.1002/anie.202422185
+  publication_group: previous
+  publication_date: "2025-03-24"
+  title: "Enzymatic cascades for stereoselective and regioselective amide bond assembly"
+  journal: Angew. Chem. Int. Ed.
+  volume: "64"
+  locator: "e202422185"
+  authors:
+    - Torri, D.
+    - Bering, L.
+    - Yates, L. R. L.
+    - Angiolini, S. M.
+    - Xu, G.
+    - Cuesta-Hoyos, S.
+    - Shepherd, S. A.
+    - Micklefield, J.
+  equal_contribution: [1, 2]
+  corresponding: [8]
+
+- id: doi:10.1038/s41589-024-01657-7
+  publication_group: previous
+  publication_date: "2024-10"
+  title: "Cryptic enzymatic assembly of peptides armed with β-lactone warheads"
+  journal: Nat. Chem. Biol.
+  volume: "20"
+  locator: "1371–1379"
+  authors:
+    - Xu, G.
+    - Torri, D.
+    - Cuesta-Hoyos, S.
+    - Panda, D.
+    - Yates, L. R. L.
+    - Zallot, R.
+    - Bian, K.
+    - Jia, D.
+    - Iorgu, A. I.
+    - Levy, C.
+    - Shepherd, S. A.
+    - Micklefield, J.
+  corresponding: [12]
+
+- id: doi:10.1039/d4fd90024c
+  publication_group: previous
+  publication_date: "2024-08-23"
+  title: "Artificial, biomimetic and hybrid enzymes: general discussion"
+  journal: Faraday Discuss.
+  volume: "252"
+  locator: "354–386"
+  authors:
+    - Acevedo-Rocha, C.
+    - Bakshi, A.
+    - Bornscheuer, U. T.
+    - Campopiano, D. J.
+    - Čivić, J.
+    - Drienovská, I.
+    - Ehinger, F. J.
+    - Gomm, A.
+    - Góra, A.
+    - Green, A. P.
+    - Hanzevacki, M.
+    - Harvey, J. N.
+    - Hilvert, D.
+    - Huang, M.
+    - Jarvis, A. G.
+    - Kamerlin, S. C. L.
+    - Lichtenstein, B. R.
+    - Luk, L. Y. P.
+    - Lutz, S.
+    - Marsh, E. N. G.
+    - McKenzie, A.
+    - Moliner, V.
+    - Mulholland, A.
+    - Osuna, S.
+    - Pelletier, J. N.
+    - Raczyńska, A.
+    - Rao, A. G.
+    - Rhys, G. G.
+    - Roelfes, G.
+    - Rulíšek, L.
+    - Stockinger, P.
+    - Szleper, K.
+    - Thompson, S. A.
+    - Turner, N.
+    - Van der Kamp, M.
+    - Xu, G.
+    - Zeymer, C.
+
+- id: doi:10.1002/chem.202300697
+  publication_group: previous
+  publication_date: "2023-06-02"
+  title: "Biocatalytic cascade synthesis of enantioenriched epoxides and triols from biomass-derived synthons driven by specifically designed enzymes"
+  journal: Chem. Eur. J.
+  volume: "29"
+  locator: "e202300697"
+  authors:
+    - Grandi, E.
+    - Crotti, M.
+    - Sigmund, M.-C.
+    - Xu, G.
+    - Tepper, P. G.
+    - Poelarends, G. J.
+  equal_contribution: [1, 2]
+  corresponding: [6]
+
+- id: doi:10.1002/chem.202201651
+  publication_group: previous
+  publication_date: "2022-10-21"
+  title: "Enhancing the peroxygenase activity of a cofactor-independent peroxyzyme by directed evolution enabling gram-scale epoxide synthesis"
+  journal: Chem. Eur. J.
+  volume: "28"
+  locator: "e202201651"
+  authors:
+    - Sigmund, M.-C.
+    - Xu, G.
+    - Grandi, E.
+    - Poelarends, G. J.
+  corresponding: [4]
+
+- id: doi:10.1002/anie.202203613
+  publication_group: previous
+  publication_date: "2022-07-25"
+  title: "Unlocking new reactivities in enzymes by iminium catalysis"
+  journal: Angew. Chem. Int. Ed.
+  volume: "61"
+  locator: "e202203613"
+  authors:
+    - Xu, G.
+    - Poelarends, G. J.
+  corresponding: [2]
+
+- id: doi:10.1002/anie.202113970
+  publication_group: previous
+  publication_date: "2022-02-14"
+  title: "Gene fusion and directed evolution to break structural symmetry and boost catalysis by an oligomeric C–C bond-forming enzyme"
+  journal: Angew. Chem. Int. Ed.
+  volume: "61"
+  locator: "e202113970"
+  authors:
+    - Xu, G.
+    - Kunzendorf, A.
+    - Crotti, M.
+    - Rozeboom, H. J.
+    - Thunnissen, A.-M. W. H.
+    - Poelarends, G. J.
+  equal_contribution: [1, 2]
+  corresponding: [6]
+
+- id: doi:10.1021/acscatal.1c03911
+  publication_group: previous
+  publication_date: "2021-11-05"
+  title: "Unlocking asymmetric Michael additions in an archetypical class I aldolase by directed evolution"
+  journal: ACS Catal.
+  volume: "11"
+  locator: "13236–13243"
+  authors:
+    - Kunzendorf, A.
+    - Xu, G.
+    - van der Velde, J. J. H.
+    - Rozeboom, H. J.
+    - Thunnissen, A.-M. W. H.
+    - Poelarends, G. J.
+  equal_contribution: [1, 2]
+  corresponding: [6]
+
+- id: doi:10.1002/anie.202110719
+  publication_group: previous
+  publication_date: "2021-11-02"
+  title: "Biocatalytic asymmetric cyclopropanations via enzyme-bound iminium ion intermediates"
+  journal: Angew. Chem. Int. Ed.
+  volume: "60"
+  locator: "24059–24063"
+  authors:
+    - Kunzendorf, A.
+    - Xu, G.
+    - Saifuddin, M.
+    - Saravanan, T.
+    - Poelarends, G. J.
+  corresponding: [5]
+
+- id: doi:10.1002/anie.202001373
+  publication_group: previous
+  publication_date: "2020-06-22"
+  title: "Enantiocomplementary epoxidation reactions catalyzed by an engineered cofactor-independent non-natural peroxygenase"
+  journal: Angew. Chem. Int. Ed.
+  volume: "59"
+  locator: "10374–10378"
+  authors:
+    - Xu, G.
+    - Crotti, M.
+    - Saravanan, T.
+    - Kataja, K. M.
+    - Poelarends, G. J.
+  corresponding: [5]
+
+- id: doi:10.33612/diss.225407414
+  publication_group: thesis
+  publication_date: "2022-06-28"
+  title: Design and directed evolution of enzymes for iminium biocatalysis
+  publisher: University of Groningen
+  authors:
+    - Xu, G.

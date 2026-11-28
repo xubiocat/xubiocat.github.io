@@ -3,22 +3,22 @@
 
 // colors
 [data-dark="false"] {
-  --primary: #0795d9;
-  --secondary: #7dd3fc;
-  --text: #000000;
+  --primary: #176b70;
+  --secondary: #36b5a5;
+  --text: #142735;
   --background: #ffffff;
-  --background-alt: #fafafa;
+  --background-alt: #f5f7f9;
   --light-gray: #e0e0e0;
   --gray: #808080;
   --dark-gray: #404040;
   --overlay: #00000020;
 }
 [data-dark="true"] {
-  --primary: #0795d9;
-  --secondary: #075985;
+  --primary: #36b5a5;
+  --secondary: #176b70;
   --text: #ffffff;
-  --background: #181818;
-  --background-alt: #1c1c1c;
+  --background: #142735;
+  --background-alt: #1d3444;
   --light-gray: #404040;
   --gray: #808080;
   --dark-gray: #b0b0b0;

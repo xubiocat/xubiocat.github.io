@@ -1,4 +1,6 @@
 _site
+/_cite/.cache/
+/images/guangcai-xu.JPG
 .sass-cache
 .jekyll-cache
 .jekyll-metadata

@@ -8,6 +8,7 @@ import yaml
 from yaml.loader import SafeLoader
 from pathlib import Path
 from datetime import date, datetime
+from tempfile import NamedTemporaryFile
 from rich import print
 from diskcache import Cache
 
@@ -149,38 +150,24 @@ def load_data(path):
 
 
 def save_data(path, data):
-    """
-    write data to yaml file
-    """
-
-    # convert to path object
+    """Replace the YAML file only after the complete output has been written."""
     path = Path(path)
-
-    # try to open file
-    try:
-        file = open(path, mode="w")
-    except Exception:
-        raise Exception("Can't open file for writing")
-
-    # prevent yaml anchors/aliases (pointers)
+    mode = path.stat().st_mode & 0o777 if path.exists() else 0o644
     yaml.Dumper.ignore_aliases = lambda *args: True
 
-    # try to save data as yaml
+    temporary_path = None
     try:
-        with file:
+        with NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=path.parent, delete=False
+        ) as file:
+            temporary_path = Path(file.name)
+            file.write("# DO NOT EDIT, GENERATED AUTOMATICALLY\n\n")
             yaml.dump(data, file, default_flow_style=False, sort_keys=False)
-    except Exception:
-        raise Exception("Can't save YAML to file")
-
-    # write warning note to top of file
-    note = "# DO NOT EDIT, GENERATED AUTOMATICALLY"
-    try:
-        with open(path, "r") as file:
-            data = file.read()
-        with open(path, "w") as file:
-            file.write(f"{note}\n\n{data}")
-    except Exception:
-        raise Exception("Can't write to file")
+        temporary_path.chmod(mode)
+        temporary_path.replace(path)
+    finally:
+        if temporary_path is not None:
+            temporary_path.unlink(missing_ok=True)
 
 
 @log_cache
@@ -193,14 +180,14 @@ def cite_with_manubot(_id):
     # run manubot
     try:
         commands = ["manubot", "cite", _id, "--log-level=WARNING"]
-        output = subprocess.Popen(commands, stdout=subprocess.PIPE).communicate()
+        output = subprocess.run(commands, stdout=subprocess.PIPE, check=True, timeout=90)
     except Exception as e:
         log(e, indent=3)
         raise Exception("Manubot could not generate citation")
 
     # parse results as json
     try:
-        manubot = json.loads(output[0])[0]
+        manubot = json.loads(output.stdout)[0]
     except Exception:
         raise Exception("Couldn't parse Manubot response")
 
@@ -212,6 +199,8 @@ def cite_with_manubot(_id):
 
     # title
     citation["title"] = get_safe(manubot, "title", "").strip()
+    if not citation["title"]:
+        raise ValueError("Manubot returned no title")
 
     # authors
     citation["authors"] = []

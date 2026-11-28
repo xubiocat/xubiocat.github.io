@@ -1,0 +1,26 @@
+---
+---
+
+.join-us-title {
+  margin: 0 0 1rem;
+}
+
+.join-us-title ~ h2 {
+  margin: 1.5rem 0 0.75rem;
+}
+
+.join-us-title ~ p {
+  margin: 0.75rem 0;
+  line-height: 1.65;
+}
+
+.join-us-list {
+  margin: 0.75rem 0;
+  padding-left: 1.3rem;
+}
+
+.join-us-list li {
+  padding-left: 0;
+  text-align: left;
+  line-height: var(--compact);
+}

@@ -1,13 +1,13 @@
 ---
 ---
 
-$logo-big: 80px;
 $logo: 40px;
-$big-padding: 100px;
-$collapse: 700px;
+$collapse: 1020px;
 $sticky: true;
 
 header {
+  background: var(--background);
+  color: var(--text);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -39,20 +39,16 @@ header a {
 }
 
 .logo {
+  flex: none;
+  width: auto;
   height: $logo;
-}
-
-.logo > * {
-  width: unset;
-  height: 100%;
 }
 
 .title-text {
   display: flex;
   justify-content: flex-start;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 5px;
+  flex-direction: column;
+  gap: 2px;
   min-width: 0;
   font-family: var(--title);
   text-align: left;
@@ -63,15 +59,17 @@ header a {
 }
 
 .subtitle {
-  opacity: 0.65;
-  font-weight: var(--thin);
+  font-size: 0.9rem;
+  font-weight: var(--regular);
 }
 
 .nav-toggle {
   display: none;
   position: relative;
-  width: 30px;
-  height: 30px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--primary);
+  border-radius: var(--rounded);
   margin: 0;
   color: var(--text);
   appearance: none;
@@ -79,19 +77,17 @@ header a {
 }
 
 .nav-toggle:after {
-  content: "\f0c9";
+  content: "☰";
   position: absolute;
   left: 50%;
   top: 50%;
   color: var(--text);
-  font-size: 15px;
-  font-family: "Font Awesome 6 Free";
-  font-weight: 900;
+  font-size: 1.25rem;
   transform: translate(-50%, -50%);
 }
 
 .nav-toggle:checked:after {
-  content: "\f00d";
+  content: "×";
 }
 
 nav {
@@ -108,61 +104,41 @@ nav > a {
   padding: 5px;
 }
 
-nav > a:hover {
+nav > a:hover,
+nav > a[aria-current="page"] {
   color: var(--primary);
 }
 
-header:not([data-big]) {
-  @media (max-width: $collapse) {
-    justify-content: flex-end;
-
-    .nav-toggle {
-      display: flex;
-    }
-
-    .nav-toggle:not(:checked) + nav {
-      display: none;
-    }
-
-    nav {
-      align-items: flex-end;
-      flex-direction: column;
-      width: 100%;
-    }
-  }
+header :focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
-header[data-big] {
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  padding: $big-padding 20px;
-
-  @if $sticky {
-    top: unset;
+@media (max-width: $collapse) {
+  header {
+    gap: 12px;
+    padding: 12px 16px;
   }
 
-  .home {
+  .nav-toggle {
+    display: block;
+    flex: none;
+  }
+
+  .nav-toggle:not(:checked) + nav {
+    display: none;
+  }
+
+  header nav {
+    align-items: stretch;
     flex-direction: column;
-    flex-grow: 0;
+    gap: 0;
+    width: 100%;
+    max-height: 65vh;
+    overflow-y: auto;
   }
 
-  .logo {
-    height: $logo-big;
-    flex-shrink: 0;
-  }
-
-  .title-text {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .title {
-    font-size: var(--xxl);
-  }
-
-  .subtitle {
-    font-size: var(--large);
+  header nav > a {
+    padding: 10px 5px;
   }
 }

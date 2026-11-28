@@ -1,81 +1,29 @@
 ---
+title: Home
+description: The Xu Biocatalysis Lab at City University of Hong Kong studies enzyme discovery, engineering and biocatalytic synthesis.
+nav:
+  order: 0
+branding_banner: true
 ---
 
-# xubiocat's Website
+# Welcome to the Xu Biocatalysis Lab
 
-An engaging 1-3 sentence description of your lab.
+Department of Chemistry &#124; City University of Hong Kong
+{: .center }
 
-{% include section.html %}
+Our research lies at the interface of chemistry and biology. We are fascinated by nature's remarkable ability to connect molecular building blocks through enzyme catalysis.
+{: .left }
 
-## Highlights
+By exploring natural product biosynthetic pathways, discovering new enzymes and engineering their catalytic functions, we aim to develop innovative biocatalytic strategies for the synthesis and functionalisation of biologically important molecules.
+{: .left }
 
-{% capture text %}
+Our ultimate goal is to harness the power of enzymes to enable sustainable chemical synthesis and expand the accessible chemical space for therapeutic discovery.
+{: .left }
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+## Join Our Lab
 
-{%
-  include button.html
-  link="research"
-  text="See our publications"
-  icon="fa-solid fa-arrow-right"
-  flip=true
-  style="bare"
-%}
+We welcome motivated researchers who share our enthusiasm for chemistry, biology and biocatalysis.
+{: .left }
 
-{% endcapture %}
-
-{%
-  include feature.html
-  image="images/photo.jpg"
-  link="research"
-  title="Our Research"
-  text=text
-%}
-
-{% capture text %}
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-
-{%
-  include button.html
-  link="projects"
-  text="Browse our projects"
-  icon="fa-solid fa-arrow-right"
-  flip=true
-  style="bare"
-%}
-
-{% endcapture %}
-
-{%
-  include feature.html
-  image="images/photo.jpg"
-  link="projects"
-  title="Our Projects"
-  flip=true
-  style="bare"
-  text=text
-%}
-
-{% capture text %}
-
-Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-
-{%
-  include button.html
-  link="team"
-  text="Meet our team"
-  icon="fa-solid fa-arrow-right"
-  flip=true
-  style="bare"
-%}
-
-{% endcapture %}
-
-{%
-  include feature.html
-  image="images/photo.jpg"
-  link="team"
-  title="Our Team"
-  text=text
-%}
+[Explore opportunities]({{ "/join-us/" | relative_url }})
+{: .left }

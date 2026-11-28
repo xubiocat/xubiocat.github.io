@@ -1,0 +1,87 @@
+---
+---
+
+.branding-banner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.5vw, 1.75rem);
+  min-height: 190px;
+  padding: 1rem;
+  background: var(--background);
+  color: var(--text);
+}
+
+.branding-banner img {
+  display: block;
+  flex: none;
+  width: clamp(64px, 11vw, 112px);
+  height: auto;
+}
+
+.branding-banner__text {
+  min-width: 0;
+  padding: 0.25rem 0 0.25rem clamp(0.75rem, 2.5vw, 1.75rem);
+  border-left: 1px solid rgb(255 255 255 / 28%);
+  font-family: var(--title);
+}
+
+.branding-banner__text p {
+  margin: 0;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.branding-banner__name {
+  font-size: clamp(1.375rem, 4.4vw, 3rem);
+  font-weight: 700;
+}
+
+.branding-banner__text .branding-banner__subtitle {
+  margin-top: 0.35rem;
+  font-size: clamp(0.875rem, 2vw, 1.25rem);
+  font-style: italic;
+}
+
+@media (max-width: 600px) {
+  .branding-banner {
+    min-height: 144px;
+  }
+}
+
+.page-banner {
+  position: relative;
+}
+
+.page-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.page-banner--compact img {
+  height: clamp(132px, 22vw, 240px);
+  object-fit: cover;
+  object-position: center 76%;
+}
+
+.page-banner--captioned::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #142735db, transparent 75%);
+}
+
+.page-banner h1 {
+  position: absolute;
+  z-index: 1;
+  inset: 10% 1rem auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #fff;
+  font-size: clamp(1.25rem, 3.4vw, 3rem);
+  text-align: center;
+  text-shadow: 0 1px 4px #142735;
+}
