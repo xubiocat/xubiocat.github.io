@@ -6,6 +6,7 @@ production_url: https://xubiocat.github.io
 url: https://xubiocat.github.io
 logo: images/lab-logo.png
 share_image: images/lab-share.png
+show_footer_github: false
 proofer: false
 
 ### jekyll settings

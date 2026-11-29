@@ -41,11 +41,13 @@
               <span aria-hidden="true">{% include icon.html icon=site.data.types.orcid.icon %}</span>
             </a>
           </li>
-          <li>
-            <a href="https://github.com/xubiocat" title="Xu Biocatalysis Lab on GitHub" aria-label="Xu Biocatalysis Lab on GitHub">
-              <span aria-hidden="true">{% include icon.html icon=site.data.types.github.icon %}</span>
-            </a>
-          </li>
+          {% if site.show_footer_github %}
+            <li>
+              <a href="https://github.com/xubiocat" title="Xu Biocatalysis Lab on GitHub" aria-label="Xu Biocatalysis Lab on GitHub">
+                <span aria-hidden="true">{% include icon.html icon=site.data.types.github.icon %}</span>
+              </a>
+            </li>
+          {% endif %}
         </ul>
       </div>
     </div>
