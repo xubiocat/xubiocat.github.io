@@ -1,6 +1,6 @@
 # Xu Biocatalysis Lab
 
-[Visit the website](https://xubiocat.github.io). This site uses the [Greene Lab Website Template](https://greene-lab.gitbook.io/lab-website-template-docs) under the [BSD 3-Clause licence](LICENSE.md).
+[Visit the website](https://xubiocat.com). This site uses the [Greene Lab Website Template](https://greene-lab.gitbook.io/lab-website-template-docs) under the [BSD 3-Clause licence](LICENSE.md).
 
 ## Local editing
 
