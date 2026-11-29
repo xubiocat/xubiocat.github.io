@@ -1,6 +1,8 @@
-<form onsubmit="onSiteSearchSubmit(event)">
-  <input type="text" name="query" placeholder="Search site with Google" />
+<form role="search" data-index="{{ '/search-index.json' | relative_url }}" onsubmit="onSiteSearchSubmit(event)">
+  <input type="search" name="query" placeholder="Search this website" aria-label="Search this website" required>
   <button type="submit" class="button" aria-label="search site">
     {% include icon.html icon="fa-solid fa-magnifying-glass" %}
   </button>
 </form>
+<p id="site-search-status" role="status" class="center" hidden></p>
+<ul id="site-search-results" hidden></ul>
