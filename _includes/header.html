@@ -1,6 +1,6 @@
 <header data-dark="true">
-  <a href="{{ "/" | relative_url }}" class="home">
-    <img class="logo" src="{{ site.logo | relative_url }}" alt="" width="260" height="260">
+  <a href="{{ "/" | relative_url }}" class="home" aria-label="{{ site.title | escape }} home">
+    <img class="logo" src="{{ site.logo | relative_url }}" alt="" aria-hidden="true" width="260" height="260">
     {% if site.logo-text != false %}
       <span class="title-text" data-tooltip="Home">
         {% if site.title and site.show-title != false %}
