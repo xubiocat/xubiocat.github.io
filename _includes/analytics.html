@@ -1,3 +1,20 @@
-<!--
-  put your analytics (e.g. Google Analytics) tracking code here
--->
+{% if jekyll.environment == "production" and site.url == "https://xubiocat.com" %}
+<!-- Cloudflare Web Analytics -->
+<template id="cloudflare-web-analytics">
+  <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "35237285e7ce4ba0ae6277b11cffcc99"}'></script>
+</template>
+<script>
+  if (window.location.origin === "https://xubiocat.com") {
+    // Start analytics after load so an unreachable beacon cannot delay site controls.
+    window.addEventListener("load", () => {
+      const template = document.getElementById("cloudflare-web-analytics");
+      const beacon = document.createElement("script");
+      for (const attribute of template.content.querySelector("script").attributes) {
+        beacon.setAttribute(attribute.name, attribute.value);
+      }
+      template.replaceWith(beacon);
+    }, { once: true });
+  }
+</script>
+<!-- End Cloudflare Web Analytics -->
+{% endif %}
