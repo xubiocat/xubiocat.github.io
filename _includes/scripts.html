@@ -1,7 +1,7 @@
-<!-- third party scripts -->
-<script src="https://unpkg.com/@popperjs/core@2" defer></script>
-<script src="https://unpkg.com/tippy.js@6" defer></script>
-<script src="https://unpkg.com/mark.js@8" defer></script>
+<!-- Self-hosted dependencies, in dependency order. -->
+<script src="{{ '/assets/third-party/popper-2.11.8/popper.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/third-party/tippy-6.3.7/tippy.umd.min.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/third-party/mark-8.11.1/mark.min.js' | relative_url }}" defer></script>
 
 <!-- include all js in scripts folder -->
 {% assign scripts = site.static_files | where_exp: "file", "file.path contains '/_scripts'" %}

@@ -8,6 +8,21 @@ To preview empty member slots, set `show_member_placeholders: true` in `people/i
 
 Add reviewed publication records to `_data/sources.yaml`. Use `publication_group: lab` only for independent lab work. The Publications page reads this curated file. The **Refresh publication citations** workflow runs weekly and can also be run manually on `main`. A successful refresh that changes the generated data proposes a pull request for `_data/citations.yaml` on the reserved `automation/citations` branch. Review and merge that pull request to trigger a normal Pages deployment. On a failed refresh, the last verified citation file remains available and site builds can still run.
 
+## Browser assets
+
+The site serves its fonts, icons, and scripts from `assets/third-party/`. The versioned folders contain files from these exact npm packages, with the upstream licence alongside each package:
+
+| Package | Version | Files used |
+| --- | --- | --- |
+| `@fontsource/barlow` | 5.3.0 | WOFF2 and CSS for the existing weights and styles |
+| `@fontsource-variable/roboto-mono` | 5.3.0 | Normal and italic variable WOFF2 and CSS |
+| `@fortawesome/fontawesome-free` | 6.7.0 | CSS and the webfonts it references |
+| `@popperjs/core` | 2.11.8 | Minified UMD script |
+| `tippy.js` | 6.3.7 | Minified UMD script and CSS |
+| `mark.js` | 8.11.1 | Minified browser script |
+
+Jekyll builds the local search index from the rendered text of pages in the navigation menu. No JavaScript package install or separate search service is needed for the build.
+
 ## GitHub Pages migration
 
 1. Before merging the migration, record the currently successful Pages deployment and the current `gh-pages` commit. Keep the branch and its contents for rollback. Open the migration pull request and wait for **Build Jekyll site** to pass. This check builds the site without publishing it.

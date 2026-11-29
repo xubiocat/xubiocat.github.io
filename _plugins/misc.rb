@@ -67,23 +67,6 @@ module Jekyll
       }
     end
 
-    # from css text, find font family definitions and construct google font url
-    def google_fonts(css)
-      names = regex_scan(css, '--\S*:\s*"(.*)",?.*;', false, true).sort.uniq
-      weights = regex_scan(css, '--\S*:\s(\d{3});', false, true).sort.uniq
-      url = "https://fonts.googleapis.com/css2?display=swap&"
-      for name in names do
-        name.sub!" ", "+"
-        url += "&family=#{name}:ital,wght@"
-        for ital in [0, 1] do
-          for weight in weights do
-            url += "#{ital},#{weight};"
-          end
-        end
-        url.delete_suffix!(";")
-      end
-      return url
-    end
   end
 
   # based on https://github.com/episource/jekyll-html-proofer
@@ -97,7 +80,6 @@ module Jekyll
           enforce_https: false,
           ignore_files: [/.*testbed.html/],
           ignore_urls: [
-            /fonts\.gstatic\.com/,
             /localhost:/,
             /0\.0\.0\.0:/,
           ],

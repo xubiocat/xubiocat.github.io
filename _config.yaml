@@ -66,8 +66,7 @@ exclude:
   - images/home-banner.png
   - images/guangcai-xu.JPG
 
-# configure jekyll spaceship
+# Keep enhanced tables. The site has no maths, embedded media, or diagrams.
 jekyll-spaceship:
-  mathjax-processor:
-    src:
-      - https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js
+  processors:
+    - table-processor
