@@ -4,9 +4,6 @@
       <img class="people-portrait" src="{{ member.image | relative_url | escape }}" alt="" loading="lazy">
       <strong>{{ member.name | escape }}</strong>
       <span>{{ member.description | escape }}</span>
-      {% if member.joined %}
-        <span>Joined {{ member.joined | escape }}</span>
-      {% endif %}
     </li>
   {% endfor %}
   {% for position in include.placeholders %}
