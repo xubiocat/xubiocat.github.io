@@ -21,4 +21,25 @@
   {% endif %}
   ({{ reference.publication_date | slice: 0, 4 }}).
   <a href="https://doi.org/{{ doi | escape }}">doi:{{ doi | escape }}</a>
+  {% assign notes = site.data.publication_annotations[reference.id] %}
+  {% if notes %}
+    <div class="publication-annotations">
+      {% if notes.hot_paper %}<strong>Hot Paper</strong>{% endif %}
+      {% if notes.back_cover %}
+        <a href="https://doi.org/{{ notes.back_cover.doi | escape }}"><strong>{{ notes.back_cover.label | escape }}</strong></a>
+      {% endif %}
+      {% if notes.research_briefing %}
+        {% assign briefing = notes.research_briefing %}
+        <div>
+          <strong>Highlighted in Research Briefing:</strong>
+          {% for author in briefing.authors -%}
+            {%- unless forloop.first -%}{% if forloop.last %} &amp; {% else %}, {% endif %}{%- endunless -%}
+            {%- if author == "Xu, G." -%}<strong>{{ author | escape }}</strong>{%- else -%}{{ author | escape }}{%- endif -%}
+          {%- endfor %}
+          <a href="https://doi.org/{{ briefing.doi | escape }}">{{ briefing.title | escape }}</a>.
+          <em>{{ briefing.journal | escape }}</em> <strong>{{ briefing.volume | escape }}</strong>, {{ briefing.locator | escape }} ({{ briefing.year | escape }}).
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
 </li>
