@@ -1,0 +1,25 @@
+# Curated by publication ID. Kept outside the automatic citation refresh.
+doi:10.1002/anie.202422185:
+  hot_paper: true
+
+doi:10.1038/s41589-024-01657-7:
+  research_briefing:
+    authors: ["Xu, G.", "Micklefield, J."]
+    title: Enzymatic synthesis of peptide therapeutics
+    doi: 10.1038/s41589-024-01658-6
+    journal: Nat. Chem. Biol.
+    volume: "20"
+    locator: "1256–1257"
+    year: 2024
+
+doi:10.1002/chem.202201651:
+  hot_paper: true
+
+doi:10.1002/anie.202113970:
+  hot_paper: true
+  back_cover:
+    label: Selected as Back Cover (Issue 8, 2022)
+    doi: 10.1002/anie.202200436
+
+doi:10.1002/anie.202110719:
+  hot_paper: true
