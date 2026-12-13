@@ -35,3 +35,18 @@
 .publication-note {
   text-align: left;
 }
+
+.publication-annotations {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  margin-top: 0.25rem;
+  color: var(--primary);
+  font-size: 0.925em;
+  line-height: var(--compact);
+}
+
+.publication-annotations a {
+  text-underline-offset: 0.15em;
+}
