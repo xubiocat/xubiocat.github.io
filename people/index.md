@@ -1,6 +1,6 @@
 ---
 title: People
-description: Meet Guangcai Xu, principal investigator of the Xu Biocatalysis Lab, and find his contact details and academic experience.
+description: Meet the Xu Biocatalysis Lab team and find Guangcai Xu’s contact details, academic experience and CityUHK courses.
 redirect_from: /team/
 nav:
   order: 2
@@ -35,7 +35,7 @@ member_placeholder_positions:
   </div>
 </div>
 
-<details class="pi-experience-panel">
+<details class="pi-panel">
 <summary>Academic and Professional Experience</summary>
 <dl class="pi-experience">
   <dt>2026–Present</dt>
@@ -59,6 +59,14 @@ member_placeholder_positions:
   <dt>2013</dt>
   <dd>MBioSci (Hons) in Biochemistry, University of Liverpool, UK</dd>
 </dl>
+</details>
+
+<details class="pi-panel" id="teaching">
+<summary>Teaching</summary>
+<ul class="pi-courses">
+  <li><a href="https://www.cityu.edu.hk/catalogue/ug/current/course/CHEM1200.htm">CHEM1200 — Discovery in Biology</a></li>
+  <li><a href="https://www.cityu.edu.hk/catalogue/ug/current/course/CHEM2007B.htm">CHEM2007B — Principles of Organic Chemistry</a></li>
+</ul>
 </details>
 
 {% assign listed_members = site.members | where: "show_on_people", true %}

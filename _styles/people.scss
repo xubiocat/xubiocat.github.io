@@ -69,17 +69,27 @@
   margin: 0;
 }
 
-.pi-experience-panel summary {
+.pi-panel summary {
   font-weight: var(--bold);
 }
 
-.pi-experience-panel summary:focus-visible {
+.pi-panel summary:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: -2px;
 }
 
-.pi-experience-panel .pi-experience {
+.pi-panel .pi-experience,
+.pi-courses {
   margin: 1rem 0;
+}
+
+.pi-courses {
+  padding-left: 1.4rem;
+}
+
+.pi-courses li {
+  padding-left: 0;
+  text-align: left;
 }
 
 .people-grid {
