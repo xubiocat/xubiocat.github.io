@@ -4,4 +4,4 @@ description: Qitao Xiao and Siyu Liang join the Xu Biocatalysis Lab as research 
 sitemap: false
 ---
 
-We are delighted to welcome Qitao Xiao and Siyu Liang to the Xu Biocatalysis Lab as research assistants.
+We are delighted to welcome Qitao Xiao and Siyu Liang to the group as research assistants.
