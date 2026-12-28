@@ -1,14 +1,15 @@
 <ul class="people-grid" role="list">
   {% for member in include.members %}
     <li>
-      <img class="people-portrait" src="{{ member.image | relative_url | escape }}" alt="" loading="lazy">
+      {% if member.image and member.image != empty and member.image != "images/person-placeholder.svg" %}
+        <img class="people-portrait" src="{{ member.image | relative_url | escape }}" alt="" loading="lazy">
+      {% endif %}
       <strong>{{ member.name | escape }}</strong>
       <span>{{ member.description | escape }}</span>
     </li>
   {% endfor %}
   {% for position in include.placeholders %}
     <li>
-      <img class="people-portrait" src="{{ 'images/person-placeholder.svg' | relative_url }}" alt="" loading="lazy">
       <strong>Full Name</strong>
       <span>{{ position | escape }}</span>
     </li>
